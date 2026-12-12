@@ -1,0 +1,64 @@
+name: Update Repository Count
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch total repositories (public + private)
+        id: fetch_repos
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          if [ -z "$STATS_TOKEN" ]; then
+            echo "::error::Secret STATS_TOKEN belum diatur. Buat Personal Access Token dan tambahkan di Settings -> Secrets and variables -> Actions dengan nama STATS_TOKEN."
+            exit 1
+          fi
+
+          RESPONSE=$(curl -sS -X POST https://api.github.com/graphql \
+            -H "Authorization: Bearer $STATS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"query":"query { viewer { repositories(ownerAffiliations: [OWNER]) { totalCount } } }"}')
+
+          if echo "$RESPONSE" | jq -e '.errors' >/dev/null 2>&1; then
+            echo "::error::GitHub GraphQL API error: $RESPONSE"
+            exit 1
+          fi
+
+          TOTAL_REPOS=$(echo "$RESPONSE" | jq -r '.data.viewer.repositories.totalCount')
+
+          if ! [[ "$TOTAL_REPOS" =~ ^[0-9]+$ ]]; then
+            echo "::error::Gagal membaca jumlah repository dari response: $RESPONSE"
+            exit 1
+          fi
+
+          echo "Total repositories (public + private): $TOTAL_REPOS"
+          echo "total_repos=$TOTAL_REPOS" >> "$GITHUB_OUTPUT"
+
+          jq --arg count "$TOTAL_REPOS" '.message = $count' stats.json > stats.tmp.json
+          mv stats.tmp.json stats.json
+
+      - name: Commit and push if changed
+        env:
+          TOTAL_REPOS: ${{ steps.fetch_repos.outputs.total_repos }}
+        run: |
+          if git diff --quiet stats.json; then
+            echo "Jumlah repository tidak berubah ($TOTAL_REPOS). Tidak ada commit baru."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: update total repository count to $TOTAL_REPOS"
+          git push

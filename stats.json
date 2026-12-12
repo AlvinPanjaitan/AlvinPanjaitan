@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "label": "TOTAL REPOSITORIES",
+  "message": "30",
+  "color": "2563EB",
+  "labelColor": "000000",
+  "namedLogo": "github",
+  "logoColor": "white",
+  "cacheSeconds": 3600
+}

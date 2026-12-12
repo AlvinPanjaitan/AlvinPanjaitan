@@ -70,7 +70,7 @@
 <h3 align="center">GitHub Statistics</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FAlvinPanjaitan&query=%24.public_repos&label=TOTAL%20REPOSITORIES&color=2563EB&labelColor=000000&style=for-the-badge&logo=github&logoColor=white" alt="Total Repositories" />
+  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAlvinPanjaitan%2FAlvinPanjaitan%2Fmain%2Fstats.json&style=for-the-badge" alt="Total Repositories" />
 </p>
 
 <p align="center">
@@ -84,5 +84,5 @@
 <h3 align="center">Activity Graph</h3>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=AlvinPanjaitan&bg_color=000000&color=FFFFFF&line=2563EB&point=60A5FA&area=true&area_color=1E3A8A&hide_border=false&border=1E293B" alt="Alvin's Contribution Graph" width="100%" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=AlvinPanjaitan&bg_color=000000&color=FFFFFF&line=2563EB&point=60A5FA&area=true&area_color=1E3A8A&hide_border=false&border_color=1E293B" alt="Alvin's Contribution Graph" width="100%" />
 </p>
