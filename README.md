@@ -74,9 +74,9 @@
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=AlvinPanjaitan&show_icons=true&include_all_commits=true&count_private=true&bg_color=000000&border_color=1E293B&title_color=FFFFFF&text_color=94A3B8&icon_color=2563EB&rank_icon=github" alt="Alvin's GitHub Stats" />
+  <img src="https://github-stats-three-blond.vercel.app/api?username=AlvinPanjaitan&show_icons=true&include_all_commits=true&count_private=true&bg_color=000000&border_color=1E293B&title_color=FFFFFF&text_color=94A3B8&icon_color=2563EB&rank_icon=github" alt="Alvin's GitHub Stats" />
   &nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AlvinPanjaitan&layout=compact&bg_color=000000&border_color=1E293B&title_color=FFFFFF&text_color=94A3B8" alt="Top Languages" />
+  <img src="https://github-stats-three-blond.vercel.app/api/top-langs/?username=AlvinPanjaitan&layout=compact&bg_color=000000&border_color=1E293B&title_color=FFFFFF&text_color=94A3B8" alt="Top Languages" />
 </p>
 
 ---
